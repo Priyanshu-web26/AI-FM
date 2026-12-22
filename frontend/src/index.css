@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Bricolage Grotesque Variable", system-ui, sans-serif;
+  --color-ink: #172554;
+  --color-paper: #f4f7fb;
+  --color-pulse: #0f766e;
+  --color-alert: #be123c;
+}
+
+body { @apply bg-paper text-ink font-sans; }
+
+@media print {
+  body * { visibility: hidden; }
+  #report, #report *, #resume, #resume * { visibility: visible; }
+  #report, #resume { position: absolute; left: 0; top: 0; width: 100%; }
+  .no-print { display: none; }
+}
+
+
+@layer base {
+  button:not(:disabled), select, input[type=radio] { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 3px solid #a78bfa; outline-offset: 3px; }
+}
+
+@layer components {
+  .panel { @apply rounded-2xl border border-[#e5e5ef] bg-white p-5 shadow-[0_2px_4px_#2f176006] sm:p-6; }
+  .primary, .secondary, .on-purple {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold transition-colors disabled:opacity-50;
+  }
+  .primary { @apply bg-[#6340d8] text-white hover:bg-violet-800; }
+  .secondary { @apply border border-violet-200 bg-white text-[#5833be] hover:bg-violet-50; }
+  .on-purple { @apply bg-white text-[#4825ab] hover:bg-violet-100; }
+  .title { @apply text-xl font-bold tracking-tight; }
+  .muted { @apply text-sm leading-relaxed text-slate-600; }
+  .text-link { @apply inline-flex items-center gap-1 text-sm font-bold text-[#6039ce] hover:underline; }
+  .goal-banner { background: radial-gradient(ellipse at 90% 40%, #8f69f7 0%, transparent 55%), linear-gradient(110deg, #372079, #643add 80%); }
+}
